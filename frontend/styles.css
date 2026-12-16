@@ -342,6 +342,90 @@ a:hover {
   border: 1px solid rgba(147, 197, 253, 0.24);
 }
 
+.cert-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cert-link {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-weight: 700;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--accent-soft);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 1.5rem 0.4rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0.25rem;
+}
+
+/* Dot on the timeline rail */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.25rem - 7px);
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.timeline-header h3 {
+  margin: 0;
+}
+
+.timeline-org {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.timeline-date {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.timeline-item ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.timeline-item li + li {
+  margin-top: 0.2rem;
+}
+
+.content-card .subsection-title {
+  margin: 1.8rem 0 1rem;
+  color: var(--accent);
+}
+
 .istqb-badge {
   background: linear-gradient(180deg, rgba(167, 139, 250, 0.07), rgba(139, 92, 246, 0.04));
 }
@@ -464,9 +548,14 @@ body.light-theme .project-type {
     font-size: 1.8rem;
   }
 
-  .project-header {
+  .project-header,
+  .timeline-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .timeline-header {
+    gap: 0.5rem;
   }
 
   .contact-button {

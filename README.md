@@ -131,7 +131,8 @@ aws-cloud-resume/
 ├── docs/
 │   ├── architecture-notes.md
 │   ├── project-journal.md
-│   └── troubleshooting-log.md
+│   ├── troubleshooting-log.md
+│   └── custom-domain-setup.md
 ├── .github/
 │   └── workflows/
 │       └── deploy-frontend.yml
@@ -144,12 +145,12 @@ More detailed notes are available here:
 - [Architecture Notes](docs/architecture-notes.md)
 - [Project Journal](docs/project-journal.md)
 - [Troubleshooting Log](docs/troubleshooting-log.md)
+- [Custom Domain Setup Guide](docs/custom-domain-setup.md): Route 53 domain, ACM certificate, CloudFront aliases and project subdomains
 
 
 ## Next Steps
 The next planned steps for this project are:
-- configure a custom domain with Route53
-- add an SSL/TLS certificate with AWS Certificate Manager
+- configure the custom domain `theosofroni.com` with Route 53 and an ACM certificate (step-by-step: [Custom Domain Setup Guide](docs/custom-domain-setup.md))
 - further refine the architecture
 - later recreate the infrastructure using Terraform
 
