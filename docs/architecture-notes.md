@@ -14,7 +14,7 @@ The static frontend and the dynamic backend are intentionally separated.
 This architecture follows common serverless characteristics:
 - no server provisioning or lifecycle management
 - event-driven execution through HTTP requests
-- -automatic scaling based on demand
+- automatic scaling based on demand
 - pay-per-use billing model
 - managed infrastructure operated by AWS
 

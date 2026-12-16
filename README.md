@@ -6,7 +6,7 @@ This project is a personal cloud resumé website built on AWS to demonstrate pra
 
 It combines a static frontend hosted in AWS with a serverless backend for a visitor counter. The project was built manually through the AWS Management Console first in order to understand how the services interact before automating parts of the solution.
 
-The goal was not only to get the webiste working, but also to learn how to troubleshoot real issues involving permissions, caching, deployment and service  integration.
+The goal was not only to get the website working, but also to learn how to troubleshoot real issues involving permissions, caching, deployment and service integration.
 
 ## Why Serverless?
 
@@ -31,15 +31,6 @@ The main goals of this project were:
 - automate frontend deployment using GitHub Actions
 - document not only the final solution, but also the problems encountered during implementation
 
-### In Progress
-- project documentation and architecture notes
-
-### Planned Next Steps
-- custom domain with Route53
-- SSL/TLS certificate with AWS Certificate Manager
-- further cleanup and refinement
-- later: Infrastructure as Code version
-
 ---
 
 ## Architecture Overview
@@ -58,7 +49,7 @@ The frontend is delivered through CloudFront, while the visitor counter is imple
 ## Architecture Diagram
 
 The following diagram represents the complete serverless architecture of this project, including edge services, frontend hosting, backend processing and data storage.
-[Architecture Diagram](docs/S3_Website_Hosting.png)
+![Architecture Diagram](docs/S3_Website_Hosting.png)
 
 ## AWS Services Used
 
@@ -103,8 +94,10 @@ Costs increase linearly with usage, which makes this architecture suitable for l
 ## Features implemented
 - personal resumé / portfolio frontend
 - static website hosting on AWS
-- serverless visitor counter 
+- serverless visitor counter (counted once per browser session, so refreshes don't inflate it)
 - API integration between frontend and backend
+- light/dark theme that follows the visitor's system setting
+- content stays readable without JavaScript and respects reduced-motion preferences
 - automated frontend deployment through GitHub Actions
 - automatic CloudFront invalidation after deployment
 
@@ -128,11 +121,13 @@ This project helped me better understand:
 
 
 ## Repository Structure
+```text
 aws-cloud-resume/
 ├── frontend/
 │   ├── index.html
 │   ├── styles.css
-│   └── app.js
+│   ├── app.js
+│   └── favicon.svg
 ├── docs/
 │   ├── architecture-notes.md
 │   ├── project-journal.md
@@ -141,9 +136,10 @@ aws-cloud-resume/
 │   └── workflows/
 │       └── deploy-frontend.yml
 └── README.md
+```
 
 
-## Detailed Doumentation
+## Detailed Documentation
 More detailed notes are available here:
 - [Architecture Notes](docs/architecture-notes.md)
 - [Project Journal](docs/project-journal.md)
@@ -156,3 +152,9 @@ The next planned steps for this project are:
 - add an SSL/TLS certificate with AWS Certificate Manager
 - further refine the architecture
 - later recreate the infrastructure using Terraform
+
+## Other Projects
+The resume site links to these projects, which build on the same serverless foundations:
+- [Serverless ETL Pipeline](https://github.com/tsofroni/serverless-etl-pipeline): S3-triggered Step Functions workflow with validation, transformation, job tracking and failure alerts
+- [Serverless Finance Tracker](https://github.com/tsofroni/serverless-finance-tracker): React + Lambda finance app with scheduled spending alerts via EventBridge, SNS and SES
+- [Serverless Task App](https://github.com/tsofroni/serverless-task-app): Kanban task board with Cognito authentication and JWT-protected APIs

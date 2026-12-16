@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Theo Sofroni | Cloud Engineer Resume</title>
+  <meta name="description" content="Theo Sofroni — cloud engineer in Nuremberg building serverless projects on AWS. ISTQB-certified software tester." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Theo Sofroni | Cloud Engineer Resume" />
+  <meta property="og:description" content="Serverless projects on AWS — Lambda, Step Functions, DynamoDB, Cognito and CI/CD. ISTQB-certified software tester." />
+  <meta property="og:url" content="https://d3jjrhbl4ro04n.cloudfront.net/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
+  <!-- Mark that JS is running so the scroll-reveal styles only hide content
+       when the script that reveals it again is actually available. -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <header class="site-header">
@@ -15,13 +24,13 @@
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
 
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme">
         <span id="theme-icon">☀️</span>
       </button>
     </nav>
 
     <section class="hero">
-      <p class="eyebrow">Aspiring Cloud Engineer</p>
+      <p class="eyebrow">Cloud Engineer</p>
       <h1>Theo Sofroni</h1>
       <p class="hero-text">
         Building hands-on cloud projects with AWS, Terraform, Python and automation.
@@ -33,6 +42,7 @@
         <span class="pill">Terraform</span>
         <span class="pill">Python</span>
         <span class="pill">Automation</span>
+        <span class="pill">Software Testing</span>
       </div>
 
       <div class="hero-links">
@@ -48,9 +58,14 @@
     <section id="about" class="content-card reveal">
       <h2>About</h2>
       <p>
-        I am an aspiring cloud engineer focused on building practical projects in AWS.
+        I am a cloud engineer focused on building practical projects in AWS.
         My main interests are serverless architecture, infrastructure as code,
         automation and learning how cloud services work together in real-world solutions.
+      </p>
+      <p>
+        As an ISTQB-certified tester, I also care about how systems are verified:
+        designing test cases, testing error paths, and making failures observable
+        through logging, alerts and monitoring.
       </p>
     </section>
 
@@ -58,7 +73,7 @@
       <h2>Skills</h2>
 
       <div class="skills-grid">
-        <article class="skill-card">
+        <article class="skill-card skill-card-wide">
           <h3>Cloud</h3>
           <div class="tag-list">
             <span class="tag">AWS</span>
@@ -69,6 +84,12 @@
             <span class="tag">Lambda</span>
             <span class="tag">API Gateway</span>
             <span class="tag">DynamoDB</span>
+            <span class="tag">Step Functions</span>
+            <span class="tag">Cognito</span>
+            <span class="tag">EventBridge</span>
+            <span class="tag">SNS</span>
+            <span class="tag">SES</span>
+            <span class="tag">CloudWatch</span>
             <span class="tag">IAM</span>
           </div>
         </article>
@@ -85,6 +106,8 @@
           <div class="tag-list">
             <span class="tag">GitHub Actions</span>
             <span class="tag">OIDC</span>
+            <span class="tag">CodePipeline</span>
+            <span class="tag">CodeBuild</span>
           </div>
         </article>
 
@@ -93,6 +116,17 @@
           <div class="tag-list">
             <span class="tag">Python</span>
             <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Testing &amp; Quality</h3>
+          <div class="tag-list">
+            <span class="tag">Test Design</span>
+            <span class="tag">API Testing</span>
+            <span class="tag">Postman</span>
+            <span class="tag">AI/ML Testing</span>
           </div>
         </article>
       </div>
@@ -102,6 +136,94 @@
       <h2>Projects</h2>
 
       <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Serverless ETL Pipeline</h3>
+            <span class="project-status project-type">Data Pipeline</span>
+          </div>
+
+          <p>
+            Event-driven pipeline: drop a CSV or JSON file into S3 and a Step Functions
+            Express Workflow validates, transforms, enriches and loads it, recording every
+            job's status history in DynamoDB. Failures trigger SNS email alerts, a REST API
+            exposes job status, and deployments run through CodePipeline and CodeBuild.
+          </p>
+
+          <div class="tag-list">
+            <span class="tag">S3</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">Step Functions</span>
+            <span class="tag">DynamoDB</span>
+            <span class="tag">SNS</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">CloudWatch</span>
+            <span class="tag">CodePipeline</span>
+          </div>
+
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/tsofroni/serverless-etl-pipeline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Serverless Finance Tracker</h3>
+            <span class="project-status project-type">Event-Driven</span>
+          </div>
+
+          <p>
+            Personal finance app with a React frontend served from a private S3 bucket via
+            CloudFront (OAC) and seven Python Lambda functions behind API Gateway. A weekly
+            EventBridge Scheduler job analyses spending and sends budget alerts through SNS and SES.
+          </p>
+
+          <div class="tag-list">
+            <span class="tag">React</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">DynamoDB</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">CloudFront</span>
+            <span class="tag">EventBridge</span>
+            <span class="tag">SNS</span>
+            <span class="tag">SES</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
+
+          <div class="project-links">
+            <a class="project-link" href="https://d26zhhheo6j6pg.cloudfront.net/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+            <a class="project-link" href="https://github.com/tsofroni/serverless-finance-tracker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Serverless Task App</h3>
+            <span class="project-status project-type">Auth &amp; API</span>
+          </div>
+
+          <p>
+            Kanban-style task board with sign-in through the Cognito Hosted UI (OAuth 2.0
+            authorization code flow) and JWT-protected API Gateway endpoints. Each user's
+            tasks are isolated in DynamoDB; success and error paths were tested with Postman.
+          </p>
+
+          <div class="tag-list">
+            <span class="tag">Cognito</span>
+            <span class="tag">React</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">DynamoDB</span>
+            <span class="tag">CloudFront</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Postman</span>
+          </div>
+
+          <div class="project-links">
+            <a class="project-link" href="https://d2itdwdva21zqi.cloudfront.net/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+            <a class="project-link" href="https://github.com/tsofroni/serverless-task-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
         <article class="project-card">
           <div class="project-header">
             <h3>AWS Cloud Resume Project</h3>
@@ -145,6 +267,18 @@
           <span class="cert-provider">Microsoft</span>
           <h3>Azure Fundamentals</h3>
           <p>Foundational understanding of core cloud concepts and Microsoft Azure services.</p>
+        </article>
+
+        <article class="cert-badge istqb-badge">
+          <span class="cert-provider">ISTQB</span>
+          <h3>Certified Tester Foundation Level (CTFL)</h3>
+          <p>Structured software testing: test design techniques, test levels and types, and test management across the development lifecycle.</p>
+        </article>
+
+        <article class="cert-badge istqb-badge">
+          <span class="cert-provider">ISTQB</span>
+          <h3>Certified Tester AI Testing (CT-AI)</h3>
+          <p>Testing AI-based systems: ML model quality characteristics, data quality and bias, and techniques for testing machine learning systems.</p>
         </article>
       </div>
     </section>

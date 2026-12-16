@@ -220,9 +220,17 @@ a:hover {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+/* Cloud has far more tags than the other categories; spanning the full row
+   lets them flow horizontally instead of making one very tall card. */
+.skill-card-wide {
+  grid-column: 1 / -1;
+}
+
+/* 340px keeps four cards in a 2x2 grid on desktop instead of 3 + 1 orphan;
+   min() stops the column from overflowing on very narrow phones. */
 .projects-grid,
 .certifications-grid {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 }
 
 .skill-card,
@@ -334,6 +342,45 @@ a:hover {
   border: 1px solid rgba(147, 197, 253, 0.24);
 }
 
+.istqb-badge {
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.07), rgba(139, 92, 246, 0.04));
+}
+
+.istqb-badge .cert-provider {
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(196, 181, 253, 0.24);
+}
+
+.project-type {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+/* The pastel badge colours above are tuned for the dark theme and are
+   nearly unreadable on the light background, so darken them here. */
+body.light-theme .aws-badge .cert-provider {
+  color: #374151;
+  background: rgba(107, 114, 128, 0.14);
+}
+
+body.light-theme .azure-badge .cert-provider {
+  color: #1d4ed8;
+}
+
+body.light-theme .istqb-badge .cert-provider {
+  color: #6d28d9;
+}
+
+body.light-theme .project-status:not(.project-type) {
+  color: #15803d;
+}
+
+body.light-theme .project-type {
+  color: #0369a1;
+}
+
 .contact-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -368,15 +415,32 @@ a:hover {
   font-size: 1.2em;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* Only hide sections when JS is running (it adds .js to <html>) and the
+   visitor hasn't asked for reduced motion — otherwise content would stay
+   invisible for crawlers, link previews and no-JS visitors. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 @media (max-width: 768px) {
